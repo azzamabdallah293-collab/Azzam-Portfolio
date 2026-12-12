@@ -1,13 +1,16 @@
 :root {
-  --dark: #0e1116;
-  --dark-card: #161b22;
-  --light: #f6f7f9;
+  --dark: #0b0f17;
+  --dark-elevated: #111827;
+  --dark-card: rgba(22, 29, 43, 0.75);
+  --light: #f8fafc;
+  --light-alt: #f1f5f9;
   --white: #ffffff;
-  --text-dark: #111827;
-  --text-muted: #6b7280;
+  --text-dark: #0f172a;
+  --text-muted: #64748b;
   --accent: #38bdf8;
-  --border-dark: rgba(255, 255, 255, 0.1);
-  --border-light: #e5e7eb;
+  --accent-glow: rgba(56, 189, 248, 0.14);
+  --border-dark: rgba(255, 255, 255, 0.08);
+  --border-light: #e2e8f0;
 }
 
 * {
@@ -52,21 +55,26 @@ a {
   font-weight: 700;
   background: var(--accent);
   color: #09111e;
-  transition: transform 0.15s ease, opacity 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  opacity: 0.92;
+  box-shadow: 0 8px 24px rgba(56, 189, 248, 0.25);
+  opacity: 0.95;
 }
 
 .btn.dark {
-  background: var(--dark);
+  background: var(--text-dark);
   color: var(--white);
   margin-top: 1rem;
 }
 
-/* Hero & Navigation */
+.btn.dark:hover {
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+}
+
+/* Hero & Navigation — Subtle Engineering Grid + Ambient Glow */
 .hero {
   position: relative;
   min-height: 85vh;
@@ -74,7 +82,14 @@ a {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  background: radial-gradient(circle at top right, #1b2838, var(--dark) 65%);
+  background-color: var(--dark);
+  background-image:
+    radial-gradient(circle at 82% 18%, rgba(56, 189, 248, 0.16), transparent 42%),
+    radial-gradient(circle at 15% 85%, rgba(99, 102, 241, 0.12), transparent 45%),
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 48px 48px, 48px 48px;
+  border-bottom: 1px solid var(--border-dark);
 }
 
 nav {
@@ -99,6 +114,7 @@ nav ul {
 nav ul a {
   font-size: 0.95rem;
   color: #cbd5e1;
+  transition: color 0.15s ease;
 }
 
 nav ul a:hover {
@@ -114,17 +130,20 @@ nav ul a:hover {
 .socials a {
   width: 36px;
   height: 36px;
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border-dark);
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-size: 0.75rem;
   color: #cbd5e1;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
 }
 
 .socials a:hover {
   border-color: var(--accent);
   color: var(--accent);
+  background: var(--accent-glow);
 }
 
 .hero-content {
@@ -155,23 +174,32 @@ nav ul a:hover {
   width: 180px;
   height: 180px;
   border-radius: 20px;
-  border: 2px solid var(--accent);
+  border: 2px solid rgba(56, 189, 248, 0.65);
+  background: var(--dark-elevated);
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45), 0 0 30px var(--accent-glow);
   object-fit: cover;
   display: block;
 }
 
 /* Sections */
 section, footer {
-  padding: 5rem 8%;
+  padding: 5.5rem 8%;
 }
 
 .light {
-  background: var(--light);
+  background-color: var(--light);
+  background-image: radial-gradient(#cbd5e1 0.75px, transparent 0.75px);
+  background-size: 24px 24px;
   color: var(--text-dark);
+  border-top: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-light);
 }
 
 .dark-sec {
-  background: var(--dark);
+  background-color: var(--dark);
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(56, 189, 248, 0.08), transparent 40%),
+    radial-gradient(circle at 88% 80%, rgba(99, 102, 241, 0.08), transparent 40%);
   color: var(--white);
 }
 
@@ -187,10 +215,11 @@ section, footer {
   padding: 1.75rem;
   border-radius: 12px;
   border: 1px solid var(--border-light);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
 .about-card small {
-  color: var(--accent);
+  color: #0284c7;
   font-weight: 700;
 }
 
@@ -211,15 +240,17 @@ section, footer {
   gap: 2rem;
   align-items: center;
   background: var(--dark-card);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-dark);
   border-radius: 14px;
   padding: 1.75rem;
   margin-bottom: 1.75rem;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
 }
 
 .mock {
-  background: linear-gradient(135deg, #1e293b, #0f172a);
-  border: 1px solid var(--border-dark);
+  background: linear-gradient(145deg, #162033, #0b111e);
+  border: 1px solid rgba(56, 189, 248, 0.18);
   border-radius: 10px;
   padding: 2.5rem 1.5rem;
   text-align: center;
@@ -269,6 +300,7 @@ section, footer {
   padding: 1.5rem;
   border-radius: 12px;
   border: 1px solid var(--border-light);
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.04);
 }
 
 .card h3 {
@@ -300,13 +332,15 @@ section, footer {
 
 .step {
   background: var(--dark-card);
+  backdrop-filter: blur(8px);
   border: 1px solid var(--border-dark);
   border-radius: 12px;
   padding: 1.5rem;
 }
 
 .step.hl {
-  border-color: var(--accent);
+  border-color: rgba(56, 189, 248, 0.6);
+  background: linear-gradient(160deg, rgba(56, 189, 248, 0.08), var(--dark-card));
 }
 
 .step em {
@@ -331,8 +365,9 @@ footer .box {
   background: var(--white);
   border: 1px solid var(--border-light);
   border-radius: 16px;
-  padding: 3rem 2rem;
+  padding: 3.5rem 2rem;
   text-align: center;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
 }
 
 footer h2 {
@@ -349,7 +384,7 @@ footer h2 {
 }
 
 .links a:hover {
-  color: var(--accent);
+  color: #0284c7;
 }
 
 footer small {
